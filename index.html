@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro Sustentável | Futuro Verde</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-green-700 rounded-2xl flex items-center justify-center text-4xl">🌱</div>
+        <h1 class="text-3xl font-bold title-font text-green-800">Agro Sustentável</h1>
+      </div>
+
+      <div class="flex gap-8 text-base font-medium">
+        <a href="#" onclick="showSection('home')" class="nav-link">Início</a>
+        <a href="#" onclick="showSection('dicas')" class="nav-link">Dicas</a>
+        <a href="#" onclick="showSection('calculadora')" class="nav-link">Calculadora</a>
+        <a href="#" onclick="showSection('quiz')" class="nav-link">Quiz</a>
+        <a href="#" onclick="showSection('energias')" class="nav-link">Energias</a>
+        <a href="#" onclick="showSection('pegada')" class="nav-link">Pegada Ambiental</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="section active hero-bg flex items-center text-white">
+    <div class="max-w-5xl mx-auto text-center px-6">
+      <h1 class="text-6xl md:text-7xl font-bold title-font mb-6">Cultivando o Futuro</h1>
+      <p class="text-2xl mb-10">Agricultura sustentável para um planeta mais verde</p>
+      <button onclick="showSection('dicas')" class="btn-modern bg-white text-green-800 px-12 py-6 rounded-2xl text-lg font-semibold flex items-center gap-3 mx-auto">
+        Explorar Práticas <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- DICAS -->
+  <section id="dicas" class="section py-20 bg-[#f8faf5]">
+    <div class="max-w-7xl mx-auto px-8">
+      <h2 class="text-5xl font-bold title-font text-center text-green-800 mb-16">Dicas de Agricultura Sustentável</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card bg-white rounded-3xl overflow-hidden shadow-xl">
+          <img src="https://picsum.photos/id/1015/800/600" class="w-full h-56 object-cover" alt="Irrigação">
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-3">Irrigação por Gotejamento</h3>
+            <p class="text-gray-600">Economize até 60% de água com precisão.</p>
+          </div>
+        </div>
+        <div class="card bg-white rounded-3xl overflow-hidden shadow-xl">
+          <img src="https://picsum.photos/id/201/800/600" class="w-full h-56 object-cover" alt="Rotação">
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-3">Rotação de Culturas</h3>
+            <p class="text-gray-600">Recupere os nutrientes do solo naturalmente.</p>
+          </div>
+        </div>
+        <div class="card bg-white rounded-3xl overflow-hidden shadow-xl">
+          <img src="https://picsum.photos/id/133/800/600" class="w-full h-56 object-cover" alt="Compostagem">
+          <div class="p-8">
+            <h3 class="text-2xl font-semibold mb-3">Compostagem Orgânica</h3>
+            <p class="text-gray-600">Transforme resíduos em adubo rico.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section id="calculadora" class="section py-20">
+    <div class="max-w-4xl mx-auto px-8">
+      <h2 class="text-5xl font-bold title-font text-center text-green-800 mb-12">Calculadora de Consumo de Água</h2>
+      <div class="bg-white p-10 rounded-3xl shadow-2xl">
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <label class="block mb-2 font-medium">Área cultivada (hectares)</label>
+            <input type="number" id="area" value="5" class="w-full p-4 border rounded-2xl focus:outline-none focus:border-green-500">
+            
+            <label class="block mt-6 mb-2 font-medium">Tipo de Cultura</label>
+            <select id="cultura" class="w-full p-4 border rounded-2xl focus:outline-none focus:border-green-500">
+              <option value="1.2">Milho</option>
+              <option value="1.5">Soja</option>
+              <option value="2.0">Arroz</option>
+              <option value="0.8">Feijão</option>
+            </select>
+          </div>
+          <div>
+            <label class="block mb-2 font-medium">Dias de Cultivo</label>
+            <input type="number" id="dias" value="120" class="w-full p-4 border rounded-2xl focus:outline-none focus:border-green-500">
+            
+            <button onclick="calcularAgua()" class="btn-modern mt-10 w-full bg-green-700 text-white py-5 rounded-2xl text-lg font-semibold">
+              Calcular Consumo
+            </button>
+          </div>
+        </div>
+        <div id="resultadoAgua" class="mt-10 text-center hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="section py-20 bg-[#f8faf5]">
+    <div class="max-w-4xl mx-auto px-8">
+      <h2 class="text-5xl font-bold title-font text-center text-green-800 mb-12">Quiz - Sustentabilidade</h2>
+      <div id="quizContainer" class="bg-white p-10 rounded-3xl shadow-2xl">
+        <div id="pergunta" class="text-2xl font-semibold mb-8 min-h-[80px]"></div>
+        <div id="opcoes" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENERGIAS -->
+  <section id="energias" class="section py-20">
+    <div class="max-w-7xl mx-auto px-8">
+      <h2 class="text-5xl font-bold title-font text-center text-green-800 mb-16">Energias Renováveis no Campo</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card bg-white p-8 rounded-3xl text-center">
+          <i class="fa-solid fa-solar-panel text-6xl text-yellow-500 mb-6"></i>
+          <h3 class="text-2xl font-bold">Energia Solar</h3>
+          <p class="text-gray-600 mt-4">Placas solares para irrigação e máquinas.</p>
+        </div>
+        <div class="card bg-white p-8 rounded-3xl text-center">
+          <i class="fa-solid fa-wind text-6xl text-cyan-500 mb-6"></i>
+          <h3 class="text-2xl font-bold">Energia Eólica</h3>
+          <p class="text-gray-600 mt-4">Aerogeradores aproveitando o vento.</p>
+        </div>
+        <div class="card bg-white p-8 rounded-3xl text-center">
+          <i class="fa-solid fa-bolt text-6xl text-emerald-500 mb-6"></i>
+          <h3 class="text-2xl font-bold">Biodigestor</h3>
+          <p class="text-gray-600 mt-4">Biogás a partir de resíduos orgânicos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEGADA AMBIENTAL -->
+  <section id="pegada" class="section py-20 bg-[#f8faf5]">
+    <div class="max-w-4xl mx-auto px-8">
+      <h2 class="text-5xl font-bold title-font text-center text-green-800 mb-12">Simulador de Pegada Ambiental</h2>
+      <div class="bg-white p-10 rounded-3xl shadow-2xl">
+        <p class="text-center mb-6 text-lg">Quantas vezes por semana você usa agrotóxico?</p>
+        <input type="range" id="q1" min="0" max="7" value="2" class="w-full accent-green-600" 
+               oninput="document.getElementById('valq1').textContent = this.value + ' vezes'">
+        <p class="text-center mt-4 text-green-600 font-medium" id="valq1">2 vezes</p>
+        
+        <button onclick="calcularPegada()" class="btn-modern mt-10 w-full bg-green-700 text-white py-5 rounded-2xl text-lg font-semibold">
+          Calcular Impacto
+        </button>
+        <div id="resultadoPegada" class="mt-10 text-center hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

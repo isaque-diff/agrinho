@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.title-font {
+  font-family: 'Playfair Display', sans-serif;
+}
+
+/* Hero */
+.hero-bg {
+  background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)), 
+                    url('https://picsum.photos/id/1016/2000/1200');
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+}
+
+/* Seções */
+.section { display: none; }
+.section.active { display: block; }
+
+/* Navbar */
+.nav-link {
+  position: relative;
+  color: #374151;
+  transition: all 0.3s;
+}
+.nav-link:hover {
+  color: #166534;
+}
+.nav-link:after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -6px;
+  left: 0;
+  background-color: #4ade80;
+  transition: width 0.4s;
+}
+.nav-link:hover:after { width: 100%; }
+
+/* Cards */
+.card {
+  transition: all 0.5s ease;
+}
+.card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 25px 40px -10px rgba(74, 222, 128, 0.3);
+}
+
+/* Botões */
+.btn-modern {
+  transition: all 0.4s ease;
+}
+.btn-modern:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 25px rgba(74, 222, 128, 0.4);
+}
